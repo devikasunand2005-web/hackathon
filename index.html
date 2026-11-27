@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="AccessSpeak makes speech practice visual, private, and more accessible.">
+  <title>AccessSpeak — Make your voice visible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="AccessSpeak home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>access<span class="brand-light">speak</span></span>
+      </a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="practice"><span class="nav-icon">◉</span> Practice <span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span> My progress</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">⌑</span><strong>Your voice stays yours</strong><p>Audio is analysed on this device and is not saved or uploaded.</p></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>My practice</strong><small>Personal space</small></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span> access<span class="brand-light">speak</span></div>
+        <div class="breadcrumb">Your space <span>/</span> <strong id="breadcrumb-current">Practice</strong></div>
+        <div class="topbar-right"><span class="today-label" id="today-label"></span><button class="help-button" id="help-button" aria-label="About this prototype">?</button></div>
+      </header>
+
+      <section class="view active" id="practice-view">
+        <div class="welcome-row">
+          <div><p class="eyebrow">A LITTLE PRACTICE GOES A LONG WAY</p><h1>Make your voice <span>visible.</span></h1><p class="welcome-copy">A calm space to practise speaking, notice your voice, and celebrate every try.</p></div>
+          <div class="streak-card"><span class="streak-sun">✳</span><div><strong id="streak-count">0 days</strong><small>your practice streak</small></div></div>
+        </div>
+
+        <div class="practice-grid">
+          <section class="practice-card card" aria-labelledby="practice-title">
+            <div class="card-heading"><div><div class="step-label"><span>01</span> YOUR PRACTICE</div><h2 id="practice-title">What would you like to say?</h2></div><span class="sparkle">✳</span></div>
+            <label class="field-label" for="language-select">Practise in</label>
+            <div class="select-wrap"><select id="language-select" aria-label="Choose practice language"><option value="English">English</option><option value="हिन्दी">हिन्दी · Hindi</option><option value="தமிழ்">தமிழ் · Tamil</option><option value="বাংলা">বাংলা · Bengali</option><option value="తెలుగు">తెలుగు · Telugu</option></select><span>⌄</span></div>
+            <div class="prompt-tabs" role="group" aria-label="Practice type"><button class="prompt-tab selected" data-category="Everyday">Everyday</button><button class="prompt-tab" data-category="Sounds">Sounds</button><button class="prompt-tab" data-category="Scenarios">Scenarios</button></div>
+            <div class="prompt-list" id="prompt-list" aria-label="Choose a practice prompt"></div>
+            <div class="custom-prompt"><label class="field-label" for="custom-text">Or write your own</label><div class="custom-input-row"><input id="custom-text" type="text" maxlength="100" placeholder="Type a word or phrase…"><button id="use-custom" class="text-button">Use phrase <span>→</span></button></div></div>
+          </section>
+
+          <section class="record-card card" aria-labelledby="record-title">
+            <div class="step-label"><span>02</span> SPEAK & NOTICE</div>
+            <h2 id="record-title">Take your time.</h2>
+            <p class="record-intro">Say the phrase below at your own pace. You can practise with or without sound.</p>
+            <div class="selected-prompt" id="selected-prompt"><span class="quote-mark">“</span><span id="selected-text">Hello, how are you today?</span><span class="quote-mark closing">”</span></div>
+            <div class="visualizer" id="visualizer" aria-label="Live voice level visualization"><div class="visualizer-glow"></div><div class="wave-bars" id="wave-bars"></div><span class="visualizer-caption" id="visualizer-caption">YOUR VOICE, MADE VISIBLE</span></div>
+            <div class="record-status"><span class="status-indicator" id="status-indicator"></span><span id="record-status-text" aria-live="polite">Ready when you are</span><span id="record-timer" class="timer"></span></div>
+            <div class="record-actions"><button class="record-button" id="record-button"><span class="mic-icon">●</span><span id="record-button-label">Start speaking</span></button><button class="secondary-button" id="reset-button" title="Reset practice">↻</button></div>
+            <p class="record-hint">No audio is stored. You can stop whenever you like.</p>
+          </section>
+        </div>
+
+        <section class="feedback-card card" id="feedback-card" aria-labelledby="feedback-title">
+          <div class="feedback-top"><div><div class="step-label"><span>03</span> YOUR VISUAL CHECK-IN</div><h2 id="feedback-title">Every attempt is progress.</h2></div><span class="feedback-badge" id="feedback-badge">READY TO BEGIN</span></div>
+          <p class="feedback-note" id="feedback-note">After you speak, you'll see a few gentle observations about your voice. This is a practice aid, not a speech or medical assessment.</p>
+          <div class="metrics-grid">
+            <div class="metric"><div class="metric-head"><span class="metric-icon mint">〰</span><span class="metric-name">Voice activity</span><span class="metric-help" title="How consistently your voice was detected">i</span></div><div class="metric-value" id="metric-activity">—<small> / 100</small></div><div class="meter"><span id="bar-activity"></span></div><div class="metric-caption" id="caption-activity">Waiting for a practice</div></div>
+            <div class="metric"><div class="metric-head"><span class="metric-icon lilac">⌁</span><span class="metric-name">Pitch movement</span><span class="metric-help" title="A rough estimate of pitch variation">i</span></div><div class="metric-value" id="metric-pitch">—<small> / 100</small></div><div class="meter lilac-meter"><span id="bar-pitch"></span></div><div class="metric-caption" id="caption-pitch">Waiting for a practice</div></div>
+            <div class="metric"><div class="metric-head"><span class="metric-icon peach">◷</span><span class="metric-name">Speaking rhythm</span><span class="metric-help" title="Based on detected voice activity and pauses">i</span></div><div class="metric-value" id="metric-rhythm">—<small> / 100</small></div><div class="meter peach-meter"><span id="bar-rhythm"></span></div><div class="metric-caption" id="caption-rhythm">Waiting for a practice</div></div>
+          </div>
+          <div class="feedback-footer"><span class="insight-icon">✦</span><span id="insight-text">Your first step is simply showing up. Press “Start speaking” when you feel ready.</span><button id="try-again" class="text-button hidden">Try again <span>→</span></button></div>
+        </section>
+        <footer class="page-footer"><span>Built for practice, not perfection.</span><span>AccessSpeak <i>·</i> Prototype</span></footer>
+      </section>
+
+      <section class="view secondary-view" id="progress-view"><div class="subpage-heading"><p class="eyebrow">YOUR JOURNEY</p><h1>Progress, at your pace.</h1><p class="welcome-copy">Every practice is worth celebrating. Your history is saved only in this browser.</p></div><div class="stats-row"><div class="stat-card card"><span>Total practices</span><strong id="total-practices">0</strong><small>every try counts</small></div><div class="stat-card card"><span>Minutes practised</span><strong id="total-minutes">0</strong><small>time spent with your voice</small></div><div class="stat-card card"><span>Most practised</span><strong class="stat-phrase" id="favorite-prompt">—</strong><small>your go-to phrase</small></div></div><div class="history-card card"><div class="history-heading"><div><div class="step-label"><span>✦</span> RECENT ACTIVITY</div><h2>Your practice log</h2></div><button id="clear-history" class="quiet-button">Clear history</button></div><div id="history-list" class="history-list"></div></div><p class="local-note">⌑ &nbsp;This practice history is stored locally in your browser only.</p></section>
+
+      <section class="view secondary-view" id="settings-view"><div class="subpage-heading"><p class="eyebrow">MAKE IT YOURS</p><h1>A space that works for you.</h1><p class="welcome-copy">Choose the practice settings that feel comfortable. Changes apply immediately.</p></div><div class="settings-card card"><div class="setting-row"><div><strong>Practice language</strong><p>Choose the language for your prompts and practice.</p></div><div class="select-wrap settings-select"><select id="settings-language"><option value="English">English</option><option value="हिन्दी">हिन्दी · Hindi</option><option value="தமிழ்">தமிழ் · Tamil</option><option value="বাংলা">বাংলা · Bengali</option><option value="తెలుగు">తెలుగు · Telugu</option></select><span>⌄</span></div></div><div class="setting-row"><div><strong>Reduce motion</strong><p>Turn off animated voice visualisations.</p></div><label class="toggle"><input id="reduce-motion" type="checkbox"><span class="toggle-track"></span></label></div><div class="setting-row"><div><strong>Clear practice history</strong><p>Remove locally saved practice sessions from this browser.</p></div><button id="settings-clear" class="danger-button">Clear history</button></div></div><div class="about-card"><span class="about-icon">✳</span><div><strong>A note about this prototype</strong><p>AccessSpeak is an early concept. The visual check-in uses simple, on-device audio measurements. It does not identify phonemes, evaluate pronunciation accuracy, or replace a speech-language professional. Your microphone is used only while a practice is active.</p></div></div></section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="about-dialog" class="about-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close">×</button><span class="about-icon">✳</span><h2>A practice companion, not a test.</h2><p>AccessSpeak is an early prototype for making speech practice more visible and accessible. It uses simple audio signals from your device to offer visual observations about voice activity, pitch movement, and rhythm.</p><p>These observations are not pronunciation scores and are not medical advice. Audio is not recorded, uploaded, or stored. Microphone permission is requested only when you choose to practise.</p><button class="record-button dialog-ok" id="dialog-ok">Got it</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
